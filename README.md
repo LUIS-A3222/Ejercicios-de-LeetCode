@@ -157,6 +157,150 @@ Problemas de LeetCode ICC
                 }
         }
   <img width="1857" height="1076" alt="image" src="https://github.com/user-attachments/assets/62446c62-8210-4ca0-90cf-fec15b987b5c" />
+  
+### -69 Sqrt(x)
+
+    class Solution {
+    public int mySqrt(int x) {
+
+        long cuadrado = 0;
+        int i = 0;
+
+        while (cuadrado <= x) {
+            cuadrado =  i * i;
+            i++;
+        }
+
+        return i - 2;
+        }
+    }
+
+<img width="1876" height="1080" alt="image" src="https://github.com/user-attachments/assets/badfde11-2af9-44dd-a59b-7f329a5427b7" />
+
+### -70 
+
+    class Solution {
+    public int climbStairs(int n) {
+
+        int anterior = 1;
+        int actual = 2;
+        int salida = 0;
+        if (n == 1) return 1;
+        if (n == 2) return 2;
+
+        for (int i = 3; i <= n; i++) {
+
+            salida = anterior + actual;
+
+            anterior = actual;
+            actual = salida;
+        }
+
+        return actual;
+      }
+    }
+  
+<img width="1876" height="1080" alt="image" src="https://github.com/user-attachments/assets/f605659c-42d2-42b3-b76c-e4f4d602c50f" />
+
+### -83 Remove Duplicates from Sorted List
+
+    class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+      
+      ListNode actual = head;
+      
+
+        while (actual != null && actual.next != null){
+            if(actual.val == actual.next.val){
+
+                actual.next = actual.next.next;
+                
+            }else{
+                actual = actual.next;
+                }
+            }
+            return head;
+        }
+    }
+
+<img width="1876" height="1080" alt="image" src="https://github.com/user-attachments/assets/3d541793-57b3-43dd-9246-fb99a797f200" />
+
+### 88. Fusionar matriz ordenada
+
+    class Solution {
+    public void merge(int[] nums1, int m, int[] nums2, int n) {
+
+        int i = m - 1;
+        int j = n - 1;
+        int k = m + n - 1;
+
+        while(j != -1){
+
+            if(i >= 0 && nums1[i] > nums2[j]){
+                nums1[k] = nums1[i];
+                i--;
+            }else{
+                nums1[k] = nums2[j];
+                j--;
+            }
+
+            k--;
+        }
+      }
+    }
+
+ <img width="1876" height="1080" alt="image" src="https://github.com/user-attachments/assets/65d6d029-7a1e-430d-8870-17f1d4ffaf67" />
+ 
+### 112. Path Sum (Investigar sobre la estructura Heap) 
+
+### 119. Pascal's Triangle II 
+
+### 125. Valid Palindrome 
+
+    class Solution {
+
+    public boolean isPalindrome(String s) {
+
+        int min = 0;
+        int max = s.length() - 1;
+
+        char left;
+        char right;
+
+        while (min < max) {
+
+            for (; min < max && !esSignificativo(s.charAt(min)); min++) {
+            }
+
+            for (; min < max && !esSignificativo(s.charAt(max)); max--) {
+            }
+
+            left = normalizar(s.charAt(min));
+            right = normalizar(s.charAt(max));
+
+            if (left != right) {
+                return false;
+            }
+
+            min++;
+            max--;
+        }
+
+        return true;
+    }
+
+    public boolean esSignificativo(char c) {
+        return Character.isLetterOrDigit(c);
+    }
+
+    public char normalizar(char c) {
+        return Character.toLowerCase(c);
+      }
+    }
+
+<img width="1877" height="1068" alt="image" src="https://github.com/user-attachments/assets/51c3f872-6884-401a-9c99-f48c7d82804b" />
+
+
 
 
 
