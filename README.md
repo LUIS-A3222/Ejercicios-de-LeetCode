@@ -299,7 +299,94 @@ Problemas de LeetCode ICC
     }
 
 <img width="1877" height="1068" alt="image" src="https://github.com/user-attachments/assets/51c3f872-6884-401a-9c99-f48c7d82804b" />
+### 148. Ordenar lista
 
+     class Solution {
+
+    public int contarNodos(ListNode head) {
+    int contador = 0;
+    ListNode actual = head;
+    while (actual != null) {
+        contador++;
+        actual = actual.next;
+    }
+    return contador;
+    }
+
+     public ListNode sortList(ListNode head) {
+
+        int cantidad = contarNodos(head);
+
+        for (int i = 0; i < cantidad - 1; i++) {
+            boolean intercambio = false;
+            ListNode actual = head;
+              while (actual != null && actual.next != null) { 
+                if (actual.val > actual.next.val) {
+
+                    int valPrincipal = actual.val;
+                    actual.val = actual.next.val;
+                    actual.next.val = valPrincipal;
+                    intercambio = true;
+                }
+                actual = actual.next;
+            }
+            if (!intercambio) {
+                break;
+            }
+        }
+
+        return head;
+      }
+    }
+
+  <img width="1877" height="1068" alt="image" src="https://github.com/user-attachments/assets/45e3edb8-05bb-4484-badd-8bd50f55ce06" />
+
+### -141 Ciclo de lista enlazada
+
+
+        public class Solution {
+        public boolean hasCycle(ListNode head) {
+
+        ListNode lento = head;
+        ListNode rapido = head;
+
+        while (rapido != null && rapido.next != null) {
+
+            lento = lento.next;
+            rapido = rapido.next.next;
+
+            if (lento == rapido) {
+                return true;
+            }
+        }
+        return false;
+      }
+    }
+<img width="1871" height="1037" alt="image" src="https://github.com/user-attachments/assets/24f4036b-9dec-496b-8f77-5c091095aa11" />
+
+### 168. Título de la columna de una hoja de Excel
+
+    class Solution {
+    public String convertToTitle(int c) {
+
+        StringBuilder columna = new StringBuilder();
+        String abecedario = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        while (c != 0) {
+            c--;
+            int residuo = c % 26;
+            char letra = abecedario.charAt(residuo);
+            columna.append(letra);
+            c = c / 26;
+        }
+        columna.reverse();
+        return columna.toString();
+     }
+    }
+
+<img width="1871" height="1037" alt="image" src="https://github.com/user-attachments/assets/7255c46a-a52d-4254-97c4-2bf42f21a53c" />
+
+
+  
 
 
 
