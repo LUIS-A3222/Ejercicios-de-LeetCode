@@ -416,6 +416,21 @@ Problemas de LeetCode ICC
 <img width="1920" height="1071" alt="image" src="https://github.com/user-attachments/assets/c69c8695-207e-442a-87dc-6d44b97a5b74" />
 
 ### 171. Excel Sheet Column Number
+    class Solution {
+    public int titleToNumber(String columnTitle) {
+       int resultado = 0;
+      int val;
+
+        for(int i = 0; i < columnTitle.length(); i++){
+
+           val = columnTitle.charAt(i) - 'A' + 1;
+            resultado = resultado * 26 + val;
+        }
+        return resultado;
+      }
+  }
+<img width="1920" height="1071" alt="image" src="https://github.com/user-attachments/assets/9e7ed19c-4202-487b-a9b5-4b0b481110cc" />
+
 ### 190. Reverse Bits
 ### 191. Number of 1 Bits
 ### 203. Remove Linked List Elements
