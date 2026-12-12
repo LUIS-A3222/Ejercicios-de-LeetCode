@@ -385,6 +385,71 @@ Problemas de LeetCode ICC
 
 <img width="1871" height="1037" alt="image" src="https://github.com/user-attachments/assets/7255c46a-a52d-4254-97c4-2bf42f21a53c" />
 
+### 169. Majority Element
+    class Solution {
+    public int majorityElement(int[] nums) {
+
+        
+        int vecesAnteriores = 0;
+        int numeroMayor = 0;
+
+        for(int i = 0; i <= nums.length -1; i++){
+            int x = nums[i];
+            int vecesActuales = 1;
+            for(int j = i + 1; j <= nums.length -1; j++){
+                int y = nums[j];
+              
+               if(x == y){
+                vecesActuales++;
+               }
+                
+            }
+            if(vecesActuales > vecesAnteriores){
+                vecesAnteriores = vecesActuales;
+                 numeroMayor = x;
+                }
+            }  
+            return numeroMayor; 
+        }
+    }
+
+<img width="1920" height="1071" alt="image" src="https://github.com/user-attachments/assets/c69c8695-207e-442a-87dc-6d44b97a5b74" />
+
+### 171. Excel Sheet Column Number
+### 190. Reverse Bits
+### 191. Number of 1 Bits
+### 203. Remove Linked List Elements
+### 205. Isomorphic Strings
+### 206. Reverse Linked List
+### 217. Contains Duplicate
+
+    class Solution {
+    public boolean containsDuplicate(int[] nums) {
+
+        for(int i = 0; i <= nums.length-1; i ++){
+
+            int  x = nums[i];
+
+            for(int j = i + 1; j <= nums.length -1; j++){
+
+               int y = nums[j];
+
+                if(x == y) {                    
+                    return true;                    
+                }
+            }
+
+        }
+         return false;
+    }
+    }
+
+<img width="1920" height="1071" alt="image" src="https://github.com/user-attachments/assets/e5f4bfa6-c5a9-4962-bfe0-b0b3bd0894bb" />
+
+### 219. Contains Duplicate II
+### 228. Summary Ranges
+
+
 
   
 
